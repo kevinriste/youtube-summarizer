@@ -1,5 +1,5 @@
-// Transcript chat runs on OpenAI's Responses API. gpt-5.6-luna sits in the free
-// 10M/day group of the data-sharing program; follow-ups chain on the previous
+// Transcript chat runs on OpenAI's Responses API, on gpt-6-luna in a paid project
+// with data sharing off; follow-ups chain on the previous
 // response id (the client still calls it interactionId).
 const OPENAI_URL = "https://api.openai.com/v1/responses";
 
@@ -51,7 +51,7 @@ export async function POST(request: Request) {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        model: process.env.OPENAI_MODEL || "gpt-5.6-luna",
+        model: process.env.OPENAI_MODEL || "gpt-6-luna",
         input,
         previous_response_id: interactionId || undefined,
         max_output_tokens: maxOutputTokens,
